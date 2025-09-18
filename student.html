@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #333;
+      color: white;
+      height: 100vh;
+      padding-top: 20px;
+      position: fixed;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 15px;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background-color: #575757;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      flex-grow: 1;
+    }
+
+    .student-home {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-top: 20px;
+    }
+
+    .student-home h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .camera-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    video {
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <a href="#home">🏠 Home</a>
+    <a href="#history">📅 Attendance History</a>
+    <a href="#profile">👤 Profile</a>
+  </div>
+
+  <div class="main">
+    <div class="student-home" id="home">
+      <h2>Today's Attendance</h2>
+      <div class="camera-box">
+        <video id="camera" autoplay></video>
+        <button onclick="verifyAttendance()">Verify Attendance</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById("camera").srcObject = stream;
+      })
+      .catch(error => {
+        alert("Camera access denied or not available.");
+      });
+
+    function verifyAttendance() {
+      alert("Attendance verified via camera.");
+      // You can add logic here to capture image and send to backend
+    }
+  </script>
+
+</body>
+</html>

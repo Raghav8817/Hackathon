@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Attendance System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      display: flex;
+      gap: 40px;
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .login-box {
+      width: 250px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #555;
+    }
+
+  /* starts */
+  body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(8px);
+      background-color: rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      visibility: hidden;
+    }
+    .timer-box {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .timer-box h1 {
+      font-size: 36px;
+      margin: 0;
+    }
+/* ends here */
+  </style>
+</head>
+<body>
+<!-- code starts -->
+<div class="overlay" id="blurOverlay">
+    <div class="timer-box">
+      <h1 id="countdown">30</h1>
+    </div>
+  </div>
+
+<!-- code ends -->
+  <div class="container">
+    <!-- Student Login -->
+    <div class="login-box">
+      <h2>Student Login</h2>
+      <input type="text" id="studentID" placeholder="Student ID">
+      <input type="password" id="studentPass" placeholder="Password">
+      <button onclick="studentLogin()">Login</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="login-box">
+      <h2>Admin Login</h2>
+      <input type="text" id="adminUser" placeholder="Username">
+      <input type="password" id="adminPass" placeholder="Password">
+      <button onclick="adminLogin()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    let studentAttempts = 0;
+    let adminAttempts = 0;
+    const maxAttempts = 3;
+    const lockoutTime = 30000; // 30 seconds
+
+    function studentLogin() {
+      const id = document.getElementById("studentID").value;
+      const pass = document.getElementById("studentPass").value;
+
+      if (studentAttempts >= maxAttempts) {
+        // alert("Too many failed attempts. Please wait 30 seconds.");
+        startBlurTimer();
+        return;
+      }
+
+      if (id === "student" && pass === "1111") {
+        window.location.href = "student.html";
+      } else {
+        studentAttempts++;
+        alert("Invalid student credentials");
+        if (studentAttempts === maxAttempts) {
+          setTimeout(() => {
+            studentAttempts = 0;
+            alert("You can try logging in again now.");
+          }, lockoutTime);
+        }
+      }
+    }
+
+    function adminLogin() {
+      const user = document.getElementById("adminUser").value;
+      const pass = document.getElementById("adminPass").value;
+
+      if (adminAttempts >= maxAttempts) {
+        // alert("Too many failed attempts. Please wait 30 seconds.");
+        startBlurTimer();
+        
+        return;
+      }
+
+      if (user === "admin" && pass === "1111") {
+        window.location.href = "admin.html";
+      } else {
+        adminAttempts++;
+        alert("Invalid admin credentials");
+        if (adminAttempts === maxAttempts) {
+          setTimeout(() => {
+            adminAttempts = 0;
+            alert("You can try logging in again now.");
+          }, lockoutTime);
+        }
+      }
+    }
+
+    function startBlurTimer() {
+      const overlay = document.getElementById("blurOverlay");
+      const countdown = document.getElementById("countdown");
+      let timeLeft = 30;
+
+      overlay.style.visibility = "visible";
+      countdown.textContent = timeLeft;
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        countdown.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          overlay.style.visibility = "hidden";
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
